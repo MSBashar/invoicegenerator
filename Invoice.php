@@ -1,5 +1,4 @@
 <?php
-// Invoice.php
 
 class Invoice {
     private $id;
@@ -9,18 +8,24 @@ class Invoice {
     private $taxRate = 0;
     
     public function __construct() {
-        // Generate a unique ID and set current date
         $this->id = uniqid(); 
         $this->date = date('Y-m-d H:i:s');
     }
 
-    public function getId() { return $this->id; }
-    public function getDate() { return $this->date; }
+    public function getId() { 
+        return $this->id; 
+    }
+    public function getDate() { 
+        return $this->date; 
+    }
 
     public function setCustomer($name) {
         $this->customerName = $name;
     }
-    public function getCustomer() { return $this->customerName; }
+
+    public function getCustomer() { 
+        return $this->customerName; 
+    }
 
     public function addItem($description, $quantity, $price) {
         $this->items[] = [
@@ -30,15 +35,22 @@ class Invoice {
             'total' => (int)$quantity * (float)$price
         ];
     }
-    public function getItems() { return $this->items; }
+
+    public function getItems() { 
+        return $this->items; 
+    }
 
     public function setTaxRate($rate) {
         $this->taxRate = (float)$rate;
     }
-    public function getTaxRate() { return $this->taxRate; }
+
+    public function getTaxRate() { 
+        return $this->taxRate; 
+    }
 
     public function getSubtotal() {
         $sum = 0;
+
         foreach ($this->items as $item) {
             $sum += $item['total'];
         }
@@ -53,7 +65,6 @@ class Invoice {
         return $this->getSubtotal() + $this->getTaxAmount();
     }
 
-    // Convert Object to Array for JSON storage
     public function toArray() {
         return [
             'id' => $this->id,
@@ -64,7 +75,6 @@ class Invoice {
         ];
     }
 
-    // Re-create Object from Array (when reading JSON)
     public static function fromArray($data) {
         $invoice = new self();
         $invoice->id = $data['id'];

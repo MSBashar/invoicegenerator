@@ -1,5 +1,4 @@
 <?php
-// data.php
 
 class DataStore {
     private $filePath = 'database/invoices.json';
@@ -18,7 +17,7 @@ class DataStore {
 
     public function saveInvoice(Invoice $invoice) {
         $invoices = $this->readJson();
-        // Add new invoice data
+
         $invoices[$invoice->getId()] = $invoice->toArray();
         $this->writeJson($invoices);
         return $invoice->getId();
@@ -26,6 +25,7 @@ class DataStore {
 
     public function getInvoice($id) {
         $invoices = $this->readJson();
+
         if (isset($invoices[$id])) {
             return Invoice::fromArray($invoices[$id]);
         }
@@ -34,16 +34,17 @@ class DataStore {
 
     public function getAllInvoices() {
         $invoices = $this->readJson();
-        $invoiceObjects = [];
-        // Convert all arrays back to Objects
+        $invoiceObj = [];
+        
         foreach ($invoices as $data) {
-            $invoiceObjects[] = Invoice::fromArray($data);
+            $invoiceObj[] = Invoice::fromArray($data);
         }
-        // Sort by date descending (newest first)
-        usort($invoiceObjects, function($a, $b) {
+        
+        // Sort by date desc
+        usort($invoiceObj, function($a, $b) {
             return strtotime($b->getDate()) - strtotime($a->getDate());
         });
-        return $invoiceObjects;
+        return $invoiceObj;
     }
 
     public function deleteInvoice($id) {

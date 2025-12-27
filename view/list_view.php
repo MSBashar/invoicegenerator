@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Invoice History</title>
+    <title>Invoice List</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -10,7 +10,7 @@
             <a href="?view=form" class="btn-primary">+ Create New Invoice</a>
         </div>
         
-        <h1>Invoice History</h1>
+        <h1>Invoice List</h1>
         
         <?php if (empty($allInvoices)): ?>
             <p>No invoices found.</p>
