@@ -1,0 +1,42 @@
+{
+    "694f22df7ef0c": {
+        "id": "694f22df7ef0c",
+        "date": "2025-12-27 00:05:51",
+        "customerName": "Shafiul Bashar",
+        "items": [
+            {
+                "desc": "Web Development Service",
+                "qty": 1,
+                "price": 1500,
+                "total": 1500
+            },
+            {
+                "desc": "Hosting Setup",
+                "qty": 1,
+                "price": 200,
+                "total": 200
+            },
+            {
+                "desc": "Domain Registration",
+                "qty": 2,
+                "price": 15,
+                "total": 30
+            }
+        ],
+        "taxRate": 15
+    },
+    "694f28707c782": {
+        "id": "694f28707c782",
+        "date": "2025-12-27 00:29:36",
+        "customerName": "Tanjim Hossain",
+        "items": [
+            {
+                "desc": "Web Development Service",
+                "qty": 1,
+                "price": 20000,
+                "total": 20000
+            }
+        ],
+        "taxRate": 10
+    }
+}
